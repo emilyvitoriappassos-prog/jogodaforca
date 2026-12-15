@@ -1,0 +1,346 @@
+
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    color: #f4eaff;
+    font-family: Georgia, serif;
+    transition: background 0.7s ease;
+}
+
+/* NÍVEL FÁCIL - ROXO */
+
+body.facil {
+    background: radial-gradient(
+        circle at top,
+        #30204f,
+        #100d20 55%,
+        #080711
+    );
+}
+
+/* NÍVEL MÉDIO - AZUL */
+
+body.medio {
+    background: radial-gradient(
+        circle at top,
+        #123b57,
+        #0b172b 55%,
+        #070d19
+    );
+}
+
+/* NÍVEL DIFÍCIL - VERMELHO */
+
+body.dificil {
+    background: radial-gradient(
+        circle at top,
+        #541b32,
+        #210d1b 55%,
+        #09060c
+    );
+}
+
+/* CABEÇALHO */
+
+.subtitulo {
+    color: #c7a2ed;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+h1 {
+    color: #e1c4ff;
+    font-size: clamp(32px, 6vw, 48px);
+    letter-spacing: 5px;
+    text-shadow: 0 0 18px #a46bdc;
+}
+
+.descricao {
+    color: #b9a9cb;
+}
+
+/* ÁREA DO JOGO */
+
+.jogo {
+    max-width: 650px;
+    padding: 30px;
+    background: rgba(35, 25, 55, 0.85);
+    border: 1px solid #76549c;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(155, 100, 210, 0.15);
+    transition: border 0.7s, box-shadow 0.7s;
+}
+
+.categoria {
+    color: #d4adff;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+/* NÍVEL E PROGRESSO */
+
+#nivel-atual {
+    color: #e1c4ff;
+    font-size: 15px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+#progresso {
+    color: #b9a9cb;
+    font-size: 13px;
+}
+
+.barra-progresso {
+    width: 100%;
+    height: 6px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.barra-preenchida {
+    width: 0%;
+    height: 100%;
+    background: #c59bea;
+    transition: width 0.5s;
+}
+
+/* DESENHO DA FORCA */
+
+.forca {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.desenho-forca {
+    width: 220px;
+    max-width: 100%;
+}
+
+.desenho-forca line {
+    stroke: #c5a1ec;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.desenho-forca circle {
+    stroke: #c5a1ec;
+    stroke-width: 4;
+    fill: transparent;
+}
+
+.parte {
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.parte.visivel {
+    opacity: 1;
+}
+
+/* DICA */
+
+.dica {
+    color: #c9b4e0;
+    margin-top: 15px;
+}
+
+/* PALAVRA */
+
+.palavra {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 25px 0;
+}
+
+.letra {
+    min-width: 28px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #c59bea;
+    font-size: 24px;
+    color: #f2dcff;
+}
+
+/* ERROS */
+
+.tentativas {
+    color: #cbb9dc;
+}
+
+/* MENSAGEM */
+
+.mensagem {
+    min-height: 28px;
+    color: #d7b5ff;
+    margin: 12px 0;
+}
+
+.explicacao {
+    color: #e4c9ff;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+/* TECLADO */
+
+.teclado {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 20px;
+}
+
+.letra-btn {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #9270b5;
+    border-radius: 8px;
+    background: #38284f;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.letra-btn:hover:not(:disabled) {
+    background: #76549c;
+    transform: translateY(-2px);
+}
+
+.letra-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* BOTÃO DE REINICIAR */
+
+.btn-jogar {
+    background: #8b5eb5;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.btn-jogar:hover {
+    background: #a77bd0;
+    color: white;
+}
+
+/* CORES DO NÍVEL MÉDIO */
+
+body.medio h1 {
+    color: #9be8ff;
+    text-shadow: 0 0 18px #2389b5;
+}
+
+body.medio .jogo {
+    border-color: #3b9cbb;
+}
+
+body.medio .categoria,
+body.medio #dica,
+body.medio #nivel-atual {
+    color: #9be8ff;
+}
+
+body.medio .letra {
+    border-color: #54b9dc;
+}
+
+body.medio .letra-btn {
+    background: #16435d;
+    border-color: #54b9dc;
+}
+
+body.medio .barra-preenchida {
+    background: #54b9dc;
+}
+
+body.medio .btn-jogar {
+    background: #167b9e;
+}
+
+/* CORES DO NÍVEL DIFÍCIL */
+
+body.dificil h1 {
+    color: #ffb0c8;
+    text-shadow: 0 0 18px #c13e70;
+}
+
+body.dificil .jogo {
+    border-color: #a64d70;
+}
+
+body.dificil .categoria,
+body.dificil #dica,
+body.dificil #nivel-atual {
+    color: #ffb0c8;
+}
+
+body.dificil .letra {
+    border-color: #d66b91;
+}
+
+body.dificil .letra-btn {
+    background: #542039;
+    border-color: #b75b7c;
+}
+
+body.dificil .barra-preenchida {
+    background: #d66b91;
+}
+
+body.dificil .btn-jogar {
+    background: #a43c62;
+}
+
+/* RODAPÉ */
+
+footer {
+    color: #a99ab9;
+    font-size: 13px;
+}
+
+/* CELULARES */
+
+@media (max-width: 480px) {
+
+    .jogo {
+        padding: 20px 12px;
+    }
+
+    .letra {
+        min-width: 23px;
+        font-size: 19px;
+    }
+
+    .teclado {
+        gap: 5px;
+    }
+
+    .letra-btn {
+        width: 32px;
+        height: 34px;
+    }
+
+    h1 {
+        letter-spacing: 3px;
+    }
+
+}
